@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100B0B">
+<title>Para Francheska ❤️</title>
+
+<style>
+:root {
+    --bg: #100B0B;
+    --red: #D93632;
+    --darkred: #801A1D;
+    --cream: #F4EDE5;
+    --gold: #D9B66F;
+    --blue: #6AAFE0;
+    --darkblue: #397DAF;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    background-color: var(--bg);
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1px);
+    background-size: 23px 23px;
+}
+.container { width: 100%; max-width: 650px; margin: auto; padding: 35px 15px 45px; }
+.header { text-align: center; padding: 15px 10px 35px; position: relative; }
+.header-small { font-size: 10px; letter-spacing: 5px; color: #D9BFAE; margin-bottom: 10px; }
+.header h1 { font-size: clamp(43px, 13vw, 68px); font-weight: 800; letter-spacing: -3px; margin-bottom: 18px; }
+.dedication { max-width: 340px; margin: auto; font-size: 13px; line-height: 1.8; color: #E4D8D0; }
+.signature { margin-top: 15px; color: var(--gold); font-family: Georgia, serif; font-style: italic; font-size: 15px; }
+.month { margin-top: 25px; font-size: 9px; letter-spacing: 4px; color: #8F817A; }
+
+/* BOTÓN DEL ROMPECABEZAS */
+.puzzle-entry {
+    display: none;
+    position: absolute;
+    top: -3px;
+    right: 0;
+    border: 1px solid #D9B66F;
+    border-radius: 30px;
+    padding: 9px 11px;
+    background: linear-gradient(145deg, #F0D59B, #B98C43);
+    color: #542E1B;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 0 12px #D9B66F44;
+    align-items: center;
+    gap: 5px;
+}
+.puzzle-entry.visible { display: inline-flex; }
+.puzzle-entry:active { transform: scale(.96); }
+.puzzle-entry .puzzle-symbol { font-size: 15px; }
+
+/* CALENDARIO */
+.calendar { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(65px, 19vw, 88px); grid-auto-flow: dense; gap: 9px; }
+.day {
+    border: none; border-radius: 11px; padding: 10px;
+    display: flex; align-items: flex-end; justify-content: flex-start;
+    position: relative; overflow: hidden; font-size: 34px; font-weight: 800;
+    cursor: pointer; transition: transform .2s; -webkit-tap-highlight-color: transparent;
+    transform-style: preserve-3d; backface-visibility: hidden;
+}
+.day:active { transform: scale(.95); }
+.day-lock { position:absolute; right:9px; bottom:8px; font-size:14px; line-height:1; filter:drop-shadow(0 1px 2px rgba(0,0,0,.25)); pointer-events:none; }
+.day.locked { cursor:pointer; }
+.day.locked .day-lock { display:block; }
+.day:not(.locked) .day-lock { display:none; }
+.red { background: var(--red); color: white; }
+.white { background: var(--cream); color: #A82B2D; }
+.darkred { background: var(--darkred); color: white; }
+.cream { background: #DCCBB9; color: #7E2022; }
+.day.opened::after {
+    content: "✓"; position: absolute; top: 8px; right: 8px; width: 21px; height: 21px;
+    display: flex; align-items: center; justify-content: center; border-radius: 50%;
+    background: rgba(0,0,0,.30); color: white; font-size: 13px; font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,.15);
+}
+.day:nth-child(4n + 1) { grid-column: span 1; }
+.day:nth-child(5n + 2) { grid-column: span 2; }
+.day:nth-child(7n + 3) { grid-row: span 2; }
+.day:nth-child(9n + 4) { grid-row: span 2; }
+.day.ten {
+    grid-column: span 2; grid-row: span 2;
+    background: linear-gradient(145deg, #91C9F0, #6AAFE0, #397DAF);
+    color: #FFFFFF; border: 2px solid #D8EEFF;
+    box-shadow: 0 0 12px rgba(106,175,224,.45), inset 0 0 12px rgba(255,255,255,.15);
+}
+.day.ten::before {
+    content: "2 AÑOS JUNTOS ❤️"; position: absolute; top: 13px; left: 10px;
+    font-size: 9px; letter-spacing: 1px; font-weight: 800; color: #FFFFFF;
+}
+.day.twentyfour {
+    grid-column: span 2; grid-row: span 2;
+    background: linear-gradient(145deg, #F0D59B, #B98C43);
+    color: #542E1B; border: 2px solid #F5E2B6; box-shadow: 0 0 20px #D9B66F55;
+}
+.day.twentyfour::before {
+    content: "EL GRAN DÍA ✨"; position: absolute; top: 13px; left: 10px;
+    font-size: 9px; letter-spacing: 1px;
+}
+.day.opening { pointer-events: none; z-index: 5; animation: openCard .65s ease-in-out forwards; }
+@keyframes openCard {
+    0% { transform: scale(1) rotateY(0deg); filter: brightness(1); }
+    35% { transform: scale(1.12) rotateY(45deg); filter: brightness(1.5); }
+    65% { transform: scale(1.18) rotateY(90deg); filter: brightness(1.8); }
+    100% { transform: scale(.85) rotateY(180deg); opacity: 0; filter: brightness(2); }
+}
+.footer { text-align: center; color: #C6B3A5; font-family: Georgia, serif; font-style: italic; font-size: 13px; margin-top: 25px; line-height: 1.7; }
+
+/* MODAL DE REGALOS */
+.modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,.85); display: flex;
+    align-items: center; justify-content: center; padding: 20px; z-index: 100;
+    opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s;
+}
+.modal.active { opacity: 1; visibility: visible; }
+.modal-box {
+    width: 100%; max-width: 370px; max-height: 90vh; overflow-y: auto;
+    overscroll-behavior: contain; background: var(--cream); color: #3B2020;
+    padding: 35px 25px; border-radius: 18px; text-align: center; position: relative;
+    transform: translateY(35px) scale(.85); opacity: 0;
+    transition: transform .45s cubic-bezier(.18,.89,.32,1.28), opacity .35s ease;
+    scrollbar-width: thin; scrollbar-color: #C5A995 transparent;
+}
+.modal.active .modal-box { transform: translateY(0) scale(1); opacity: 1; }
+.close {
+    position: sticky; top: 0; float: right; z-index: 5; background: none; border: none;
+    color: #7B3030; font-size: 30px; cursor: pointer; margin-top: -15px; margin-right: -12px;
+}
+.heart { font-size: 35px; margin-bottom: 15px; }
+.modal-subtitle { font-size: 9px; letter-spacing: 3px; color: #A56B56; margin-bottom: 12px; }
+.modal h2 { font-size: 25px; margin-bottom: 15px; }
+.modal-message { font-size: 14px; line-height: 1.8; color: #634B43; }
+.gift-image {
+    display: none; width: 100%; height: auto; max-height: 350px; object-fit: contain;
+    border-radius: 12px; margin: 5px auto 22px; box-shadow: 0 4px 15px rgba(59,32,32,.15);
+}
+.modal-message.day-one-message, .modal-message.day-two-message {
+    text-align: left; white-space: pre-line; line-height: 1.9; font-size: 14px;
+}
+
+/* REPRODUCTOR DÍA 3 */
+.music-player {
+    display: none; width: 100%; background: linear-gradient(145deg, #302522, #171313);
+    color: white; padding: 17px; border-radius: 15px; text-align: left;
+    box-shadow: 0 8px 20px rgba(40,20,20,.20), inset 0 1px 1px rgba(255,255,255,.08);
+}
+.music-cover { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; margin-bottom: 17px; box-shadow: 0 5px 15px rgba(0,0,0,.35); }
+.music-label { color: #D9B66F; font-size: 9px; letter-spacing: 2px; margin-bottom: 8px; }
+.music-title { color: white; font-size: 23px; font-weight: bold; margin-bottom: 5px; }
+.music-artist { color: #C9BDB5; font-size: 13px; margin-bottom: 18px; }
+.music-controls { display: flex; align-items: center; gap: 13px; }
+.play-button {
+    flex-shrink: 0; width: 48px; height: 48px; border: none; border-radius: 50%;
+    background: var(--blue); color: #17202A; font-size: 21px; font-weight: bold;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 12px rgba(106,175,224,.25);
+}
+.play-button:active { transform: scale(.94); }
+.music-progress-area { flex: 1; min-width: 0; }
+.music-progress { width: 100%; height: 5px; appearance: none; -webkit-appearance: none; background: #665B57; border-radius: 10px; outline: none; cursor: pointer; }
+.music-progress::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); }
+.music-progress::-moz-range-thumb { width: 12px; height: 12px; border: none; border-radius: 50%; background: var(--blue); }
+.music-times { display: flex; justify-content: space-between; color: #BEB1AA; font-size: 10px; margin-top: 8px; }
+.day-three-dedication { display: none; margin-top: 24px; text-align: left; color: #634B43; font-size: 14px; line-height: 1.9; }
+.day-three-dedication h3 { color: #8A5143; font-family: Georgia, serif; font-size: 20px; line-height: 1.4; margin-bottom: 18px; text-align: center; }
+.day-three-dedication p { margin-bottom: 16px; }
+.day-three-dedication .dedication-signature { text-align: right; margin-top: 20px; margin-bottom: 5px; }
+
+/* REGALO DÍA 6: GOMITAS TRULULU SABOR FRESA */
+.day-six-content, .day-twelve-content, .day-thirteen-content, .day-sixteen-content, .day-eighteen-content { display:none; margin:8px auto 0; text-align:center; }
+.day-six-illustration {
+    display:block; width:100%; max-width:255px; max-height:310px; height:auto;
+    object-fit:contain; margin:0 auto 15px;
+}
+.day-six-message {
+    max-width:285px; margin:0 auto; color:#634B43; font-size:14px;
+    line-height:1.8; font-family:Georgia,serif;
+}
+
+/* POEMA DÍA 15 */
+.day-fifteen-poem { display:none; margin:8px auto 0; max-width:100%; color:#634B43; text-align:left; font-family:Georgia,serif; font-size:14px; line-height:1.85; white-space:pre-line; }
+.day-fifteen-poem .poem-greeting { text-align:center; color:#8A5143; font-weight:bold; margin-bottom:16px; }
+.day-fifteen-poem .poem-ending { text-align:center; color:#8A5143; font-weight:bold; margin-top:16px; }
+
+/* FRASCO DÍA 4 */
+.day-four-content { display: none; margin-top: 5px; }
+.jar-instruction { color: #8B6B5D; font-size: 13px; line-height: 1.7; margin: 15px auto 5px; max-width: 260px; }
+.jar-button { display: block; width: 100%; border: none; background: transparent; cursor: pointer; padding: 5px 0; -webkit-tap-highlight-color: transparent; }
+.jar-button:active .jar-glass { transform: scale(.94) rotate(-2deg); }
+.jar-glass {
+    position: relative; width: 190px; height: 225px; margin: 15px auto 0;
+    border: 4px solid rgba(123,169,170,.75); border-top: 0; border-radius: 20px 20px 38px 38px;
+    background: linear-gradient(90deg, rgba(255,255,255,.48), rgba(210,239,235,.13) 22%, rgba(255,255,255,.23) 52%, rgba(160,207,205,.18) 78%, rgba(255,255,255,.5));
+    box-shadow: inset 7px 0 10px rgba(255,255,255,.35), inset -7px 0 10px rgba(90,140,140,.15), 0 9px 18px rgba(75,51,40,.14);
+    overflow: hidden; transition: transform .2s ease;
+}
+.jar-glass::before { content: ""; position: absolute; top: 0; left: 8px; width: 8px; height: 80%; border-radius: 10px; background: rgba(255,255,255,.55); }
+.jar-neck { position: relative; width: 125px; height: 23px; margin: 0 auto; border: 4px solid rgba(123,169,170,.75); border-radius: 7px 7px 3px 3px; background: linear-gradient(90deg, rgba(255,255,255,.45), rgba(194,229,225,.25), rgba(255,255,255,.5)); z-index: 2; }
+.jar-lid { width: 137px; height: 17px; margin: 0 auto -1px; border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, #B68B62, #80583F); border: 2px solid #714B37; box-shadow: 0 3px 5px rgba(0,0,0,.2); position: relative; z-index: 3; }
+.jar-rolls { position: absolute; top: 17px; left: 13px; right: 13px; height: 90px; display: flex; justify-content: center; align-items: flex-end; flex-wrap: wrap; gap: 5px 4px; padding: 5px; }
+.jar-paper { display: block; width: 24px; height: 35px; border-radius: 12px 12px 9px 9px; background: linear-gradient(90deg, #E6CDA8, #FFF4D9, #D9BD94); border: 1px solid #C5A67D; box-shadow: inset 2px 0 3px rgba(255,255,255,.8), 0 2px 3px rgba(80,50,30,.16); position: relative; transform: rotate(var(--tilt)); }
+.jar-paper::after { content: ""; position: absolute; width: 7px; height: 7px; border: 2px solid #B18A60; border-radius: 50%; top: 4px; left: 7px; background: #F5E6C8; }
+.jar-label { position: absolute; z-index: 2; left: 8px; right: 8px; top: 112px; min-height: 70px; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(145deg, #F8E6C8, #E7CBA4); border: 2px solid #B58D60; border-radius: 7px; color: #70442F; box-shadow: 0 3px 7px rgba(60,35,20,.18); padding: 8px 4px; }
+.jar-label-small { font-family: Georgia, serif; font-size: 9px; letter-spacing: 1px; margin-bottom: 5px; }
+.jar-label strong { font-family: Georgia, serif; font-size: 15px; line-height: 1.3; }
+.jar-heart { position: absolute; bottom: 8px; right: 15px; font-size: 15px; opacity: .8; }
+.jar-shine { position: absolute; right: 9px; top: 22px; width: 5px; height: 65px; border-radius: 10px; background: rgba(255,255,255,.55); }
+.jar-instruction strong { color: #925B49; }
+
+/* PAPELITOS */
+.note-overlay { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 22px; background: rgba(0,0,0,.76); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s ease; }
+.note-overlay.active { opacity: 1; visibility: visible; }
+.note-card { position: relative; width: 100%; max-width: 310px; padding: 35px 23px 30px; border-radius: 5px; background: repeating-linear-gradient(transparent, transparent 31px, rgba(177,143,103,.18) 32px), #FFF5DF; color: #704B36; box-shadow: 0 15px 40px rgba(0,0,0,.35), 0 2px 5px rgba(0,0,0,.15); transform: translateY(25px) rotate(-3deg) scale(.85); transition: transform .35s cubic-bezier(.18,.89,.32,1.28); }
+.note-overlay.active .note-card { transform: translateY(0) rotate(0deg) scale(1); }
+.note-close { position: absolute; top: 8px; right: 12px; border: none; background: transparent; color: #966C50; font-size: 27px; cursor: pointer; }
+.note-number { font-size: 10px; letter-spacing: 3px; color: #B1845C; margin-bottom: 20px; }
+.note-decoration { font-size: 28px; margin-bottom: 16px; }
+.note-text { font-family: Georgia, serif; font-size: 21px; line-height: 1.65; color: #754B36; overflow-wrap: break-word; padding: 8px 0 14px; }
+.modal-signature { margin-top: 25px; font-size: 9px; letter-spacing: 2px; color: #9A6B54; }
+
+/* TARJETA DE PIEZA */
+.piece-gift { display: none; margin: 12px auto 0; }
+.piece-claim {
+    width: 142px; height: 142px; border: 0; background: transparent; margin: 5px auto 15px;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    filter: drop-shadow(0 8px 9px rgba(123,83,27,.22));
+    transition: transform .22s ease, filter .22s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+.piece-claim:active { transform: scale(.91); }
+.piece-claim svg { width: 100%; height: 100%; overflow: visible; }
+.piece-claim.claimed { cursor: default; filter: drop-shadow(0 0 12px rgba(185,140,67,.45)); }
+.piece-claim.claimed .piece-shape { fill: #E6C982; }
+.piece-instruction { max-width: 275px; margin: 0 auto; color: #634B43; font-size: 14px; line-height: 1.8; }
+.piece-instruction strong { color: #966B2F; }
+.claimed-note { display: none; margin-top: 12px; color: #8C6A3B; font-size: 12px; font-weight: bold; }
+
+/* PESTAÑA ROMPECABEZAS */
+.puzzle-screen {
+    position: fixed; inset: 0; z-index: 300; background: #100B0B;
+    background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1px);
+    background-size: 23px 23px; overflow-y: auto; padding: 22px 15px 35px;
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+}
+.puzzle-screen.active { opacity: 1; visibility: visible; }
+.puzzle-inner { width: 100%; max-width: 480px; margin: 0 auto; text-align: center; }
+.puzzle-back {
+    display: block; margin: 0 auto 20px 0; border: 1px solid #8D7045; border-radius: 25px;
+    padding: 9px 15px; background: transparent; color: #E7D4B2; font-size: 12px; cursor: pointer;
+}
+.puzzle-heading { color: var(--cream); font-family: Georgia, serif; font-size: 30px; margin-bottom: 9px; }
+.puzzle-subheading { color: #D9B66F; font-size: 9px; letter-spacing: 2px; line-height: 1.7; margin: 0 auto 23px; max-width: 300px; }
+.puzzle-progress { color: #D9C6A5; font-size: 12px; margin-bottom: 13px; }
+.puzzle-board {
+    width: min(100%, 345px); aspect-ratio: 1 / 1; margin: 0 auto 24px;
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+    gap: 5px; padding: 7px; border: 1px solid #A88955; border-radius: 13px;
+    background: linear-gradient(145deg, #332719, #17120D);
+    box-shadow: 0 9px 25px rgba(0,0,0,.35), inset 0 0 15px rgba(217,182,111,.08);
+}
+.puzzle-slot {
+    position: relative; border: 1px dashed rgba(217,182,111,.48); border-radius: 8px;
+    background: rgba(255,255,255,.025); display: flex; align-items: center; justify-content: center;
+    min-width: 0; min-height: 0; transition: background .15s, border-color .15s;
+}
+.puzzle-slot::after { content: "?"; color: rgba(217,182,111,.25); font-family: Georgia,serif; font-size: 25px; }
+.puzzle-slot.drag-over { background: rgba(217,182,111,.16); border: 1px solid #D9B66F; }
+.puzzle-slot.filled { border: 1px solid rgba(217,182,111,.75); background: rgba(217,182,111,.08); }
+.puzzle-slot.filled::after { display: none; }
+.puzzle-slot .puzzle-piece { width: 100%; height: 100%; }
+.collection-title { color: #E9DCC8; font-family: Georgia,serif; font-size: 18px; margin-bottom: 7px; }
+.collection-help { color: #AA9B89; font-size: 11px; line-height: 1.6; margin: 0 auto 14px; max-width: 300px; }
+.piece-tray {
+    min-height: 100px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 9px; padding: 13px 9px; border: 1px dashed rgba(217,182,111,.35);
+    border-radius: 12px; background: rgba(255,255,255,.025);
+}
+.piece-tray-empty { color: #8D8173; font-size: 12px; padding: 12px; }
+.puzzle-piece {
+    width: 76px; height: 76px; padding: 5px; border: 0; background: transparent;
+    cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+    filter: drop-shadow(0 4px 4px rgba(0,0,0,.28)); transition: transform .12s;
+}
+.puzzle-piece:active { cursor: grabbing; transform: scale(1.06); }
+.puzzle-piece svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+.puzzle-piece.placed { width: 100%; height: 100%; padding: 5px; cursor: default; filter: none; }
+.puzzle-piece.selected { outline: 2px solid #F0D59B; outline-offset: 1px; border-radius: 8px; }
+.puzzle-reveal {
+    display: none; margin: 24px auto 0; max-width: 345px; padding: 22px 18px;
+    border: 1px solid #D9B66F; border-radius: 14px;
+    background: linear-gradient(145deg, rgba(217,182,111,.15), rgba(80,53,25,.13));
+    animation: revealIn .65s ease both;
+}
+.puzzle-reveal.visible { display: block; }
+@keyframes revealIn { from { opacity: 0; transform: translateY(15px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.puzzle-reveal .reveal-icon { font-size: 38px; margin-bottom: 10px; }
+.puzzle-reveal h3 { color: #F0D59B; font-family: Georgia,serif; font-size: 22px; margin-bottom: 9px; }
+.puzzle-reveal p { color: #E2D5C2; font-size: 13px; line-height: 1.8; }
+.puzzle-reveal .secret-placeholder { margin-top: 15px; padding: 15px; border-radius: 9px; background: rgba(0,0,0,.22); color: #D9B66F; font-size: 12px; line-height: 1.7; }
+.final-gift-image { display:block; width:min(100%, 260px); max-height:300px; object-fit:contain; margin:0 auto 16px; border-radius:12px; filter:drop-shadow(0 7px 12px rgba(0,0,0,.24)); }
+.final-gift-message { color:#F4E8D5 !important; font-size:13px !important; line-height:1.9 !important; margin:0 auto 18px; }
+.final-rewards-button { display:block; width:100%; border:1px solid #F0D59B; border-radius:25px; padding:13px 16px; background:linear-gradient(145deg,#D9B66F,#A77A35); color:#25180D; font-size:11px; font-weight:900; letter-spacing:.6px; cursor:pointer; box-shadow:0 5px 14px rgba(0,0,0,.25); }
+.final-rewards-button:active { transform:scale(.97); }
+.final-discovery-prompt { margin-top:18px; padding:16px 12px 4px; }
+.final-discovery-prompt p { color:#F4E8D5; font-size:14px; font-weight:700; margin:0 0 13px; }
+.final-discover-button { display:block; width:100%; border:1px solid #F0D59B; border-radius:25px; padding:13px 16px; background:linear-gradient(145deg,#D93632,#801A1D); color:#FFF7EB; font-size:11px; font-weight:900; letter-spacing:.5px; cursor:pointer; box-shadow:0 5px 14px rgba(0,0,0,.25); }
+.final-discover-button:active { transform:scale(.97); }
+.final-gift-overlay { position:fixed; inset:0; z-index:650; display:flex; align-items:center; justify-content:center; padding:18px; background:rgba(0,0,0,.82); opacity:0; visibility:hidden; transition:opacity .25s ease,visibility .25s ease; overflow-y:auto; }
+.final-gift-overlay.active { opacity:1; visibility:visible; }
+.final-gift-card { position:relative; width:100%; max-width:390px; max-height:90vh; overflow-y:auto; padding:27px 20px 22px; border:1px solid #D9B66F; border-radius:17px; background:linear-gradient(150deg,#FFF8EB,#F1DFC1); color:#684832; text-align:center; box-shadow:0 18px 48px rgba(0,0,0,.5); transform:translateY(18px) scale(.96); transition:transform .28s ease; }
+.final-gift-overlay.active .final-gift-card { transform:translateY(0) scale(1); }
+.final-gift-close { position:absolute; top:7px; right:12px; border:0; background:transparent; color:#8B6548; font-size:27px; cursor:pointer; }
+.final-gift-decoration { font-size:27px; margin-bottom:5px; }
+.final-gift-card h3 { color:#80552F; font-family:Georgia,serif; font-size:22px; margin:0 0 14px; }
+.final-gift-card .final-gift-image { width:min(100%,260px); max-height:270px; object-fit:contain; margin:0 auto 14px; }
+.final-gift-card .final-gift-message { color:#71513D !important; font-size:13px !important; line-height:1.85 !important; margin:0 auto 18px; }
+.final-notice-overlay { position:fixed; inset:0; z-index:500; display:flex; align-items:center; justify-content:center; padding:22px; background:rgba(0,0,0,.78); opacity:0; visibility:hidden; transition:opacity .25s ease,visibility .25s ease; }
+.final-notice-overlay.active { opacity:1; visibility:visible; }
+.final-notice-card { position:relative; width:100%; max-width:330px; padding:30px 23px 24px; border:1px solid #D9B66F; border-radius:16px; background:linear-gradient(150deg,#FFF8EB,#F1DFC1); color:#684832; text-align:center; box-shadow:0 18px 48px rgba(0,0,0,.45); transform:translateY(18px) scale(.96); transition:transform .28s ease; }
+.final-notice-overlay.active .final-notice-card { transform:translateY(0) scale(1); }
+.final-notice-close { position:absolute; top:7px; right:12px; border:0; background:transparent; color:#8B6548; font-size:27px; cursor:pointer; }
+.final-notice-icon { font-size:38px; margin-bottom:9px; }
+.final-notice-card h3 { color:#80552F; font-family:Georgia,serif; font-size:21px; margin:0 0 10px; }
+.final-notice-card p { color:#71513D; font-size:13px; line-height:1.8; margin:0 0 18px; }
+.final-notice-ok { border:0; border-radius:22px; padding:11px 23px; background:linear-gradient(145deg,#D93632,#801A1D); color:#FFF7EB; font-size:11px; font-weight:800; letter-spacing:1px; cursor:pointer; }
+.puzzle-reset-hint { color: #817466; font-size: 10px; line-height: 1.6; margin-top: 13px; }
+
+
+/* CUPÓN DÍA 7 */
+.day-seven-content { display:none; margin:8px auto 4px; }
+.coupon-intro { color:#79594B; font-size:13px; line-height:1.7; margin:0 auto 16px; max-width:280px; }
+.coupon-form { display:flex; flex-direction:column; gap:12px; }
+.coupon-input { width:100%; min-height:112px; resize:vertical; border:1px solid #C9A982; border-radius:10px; padding:13px; background:#FFF9F0; color:#57382D; font:14px/1.6 Arial,sans-serif; outline:none; }
+.coupon-input:focus { border-color:#B98C43; box-shadow:0 0 0 3px rgba(217,182,111,.2); }
+.coupon-input::placeholder { color:#A98E7B; }
+.coupon-redeem { border:0; border-radius:25px; padding:13px 18px; background:linear-gradient(145deg,#D93632,#801A1D); color:#FFF7EB; font-size:12px; font-weight:800; letter-spacing:1px; cursor:pointer; box-shadow:0 5px 12px rgba(128,26,29,.2); }
+.coupon-redeem:active { transform:scale(.97); }
+.coupon-error { display:none; color:#A52A2A; font-size:12px; }
+.coupon-result { display:none; margin-top:5px; }
+.coupon-ticket { position:relative; padding:23px 17px 20px; border:2px dashed #A77A35; border-radius:13px; background:linear-gradient(145deg,#FFF8E9,#EED9B9); color:#653C2C; box-shadow:0 7px 18px rgba(75,42,26,.15); overflow:hidden; }
+.coupon-ticket::before,.coupon-ticket::after { content:""; position:absolute; top:50%; width:22px; height:22px; margin-top:-11px; border-radius:50%; background:var(--cream); border:1px solid #C8A66D; }
+.coupon-ticket::before { left:-13px; } .coupon-ticket::after { right:-13px; }
+.coupon-ticket-top { color:#9B6D39; font-size:9px; letter-spacing:3px; font-weight:bold; }
+.coupon-ticket-title { margin:11px 0 14px; color:#9E2528; font-family:Georgia,serif; font-size:19px; line-height:1.4; }
+.coupon-ticket-divider { border:0; border-top:1px dashed #B89460; margin:12px 0; }
+.coupon-ticket-label { color:#9B6D39; font-size:9px; letter-spacing:2px; font-weight:bold; margin-bottom:9px; }
+.coupon-wish { min-height:55px; display:flex; align-items:center; justify-content:center; padding:10px 5px; color:#5C382D; font-family:Georgia,serif; font-size:19px; line-height:1.55; font-weight:bold; white-space:pre-wrap; overflow-wrap:anywhere; }
+.coupon-ticket-footer { margin-top:12px; color:#986B42; font-family:Georgia,serif; font-size:12px; font-style:italic; }
+.coupon-validity { margin:16px 3px 0; padding:13px 12px; border-radius:9px; background:#F8E4D9; color:#81332E; font-size:12px; line-height:1.7; font-weight:bold; }
+.coupon-edit { margin-top:12px; border:1px solid #B98C43; border-radius:20px; padding:8px 15px; background:transparent; color:#80552F; font-size:11px; cursor:pointer; }
+
+/* GALERÍA Y RECUERDO DÍA 8 */
+.day-eight-content { display:none; margin:8px auto 4px; text-align:left; }
+.memory-gallery { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 22px; }
+.memory-item { min-width:0; overflow:hidden; border-radius:11px; background:#E8D9C9; box-shadow:0 4px 12px rgba(59,32,32,.13); }
+.memory-item img, .memory-item video { display:block; width:100%; aspect-ratio:4 / 5; object-fit:cover; background:#211817; }
+.memory-item video { object-fit:contain; }
+.day-eight-dedication { color:#634B43; font-size:13px; line-height:1.85; text-align:left; }
+.day-eight-dedication h3 { color:#7E3030; font-family:Georgia,serif; font-size:20px; line-height:1.4; text-align:center; margin:0 0 16px; }
+.day-eight-dedication p { margin:0 0 13px; }
+.day-eight-dedication .memory-last-line { margin-top:18px; text-align:center; color:#75463C; }
+.day-eight-dedication .memory-last-line strong { color:#8B292B; }
+
+
+/* INVITACIÓN DE ANIVERSARIO DÍA 10: WINGS */
+.day-ten-content { display:none; margin:10px auto 4px; text-align:center; }
+.invitation-card {
+    position:relative; overflow:hidden; padding:25px 20px 22px; border-radius:18px;
+    color:#31536A; text-align:center; background:linear-gradient(145deg,#F8FCFF 0%,#E5F3FC 52%,#D5EAF8 100%);
+    border:1px solid #A8CFE8; box-shadow:0 9px 24px rgba(52,111,148,.16);
+}
+.invitation-card:before,.invitation-card:after { content:""; position:absolute; width:115px; height:115px; border:1px solid rgba(101,164,204,.28); border-radius:50%; pointer-events:none; }
+.invitation-card:before { top:-67px; left:-54px; }
+.invitation-card:after { bottom:-75px; right:-48px; }
+.invitation-sparkle { color:#6AAFE0; font-size:19px; letter-spacing:8px; margin-bottom:9px; }
+.invitation-kicker { margin:0 0 8px; color:#648EA9; font-size:9px; font-weight:800; letter-spacing:2.5px; }
+.invitation-heading { margin:0; color:#315D7B; font-family:Georgia,serif; font-size:27px; line-height:1.2; }
+.invitation-subheading { margin:8px 0 17px; color:#6C96B1; font-size:10px; font-weight:700; letter-spacing:1.8px; }
+.invitation-rule { width:48px; height:1px; margin:0 auto 17px; background:#9CC7E2; }
+.invitation-to { margin:0 0 7px; color:#6B91AA; font-size:10px; letter-spacing:1.5px; }
+.invitation-name { margin:0 0 14px; color:#315D7B; font-family:Georgia,serif; font-size:25px; }
+.invitation-copy { margin:0 auto 15px; max-width:310px; color:#496B82; font-size:13px; line-height:1.75; }
+.invitation-place { display:inline-block; margin:0 auto 15px; padding:8px 22px; border:1px solid #A5CBE2; border-radius:30px; color:#315D7B; background:rgba(255,255,255,.55); font-family:Georgia,serif; font-size:19px; letter-spacing:1px; }
+.invitation-date { margin:0 auto 13px; color:#648AA4; font-size:10px; letter-spacing:1.2px; }
+.invitation-phrase { margin:0 auto; max-width:300px; color:#3D6C8A; font-family:Georgia,serif; font-size:14px; font-style:italic; line-height:1.6; }
+.invitation-signoff { margin:17px 0 0; color:#648AA4; font-size:11px; }
+.invitation-acceptance { display:none; margin:17px auto 0; padding:9px 12px; width:max-content; max-width:100%; border:1.5px solid #6FA9D0; border-radius:8px; color:#2F6F9A; background:rgba(255,255,255,.72); transform:rotate(-3deg); font-family:Georgia,serif; font-size:13px; font-weight:bold; letter-spacing:.5px; box-shadow:0 2px 7px rgba(60,115,150,.12); }
+.invitation-acceptance span { display:block; margin-top:3px; font-family:cursive; font-size:20px; font-weight:normal; }
+.invitation-claim { display:block; width:100%; margin:16px auto 0; padding:13px 18px; border:0; border-radius:28px; color:#fff; background:linear-gradient(135deg,#75B5DF,#4F91C1); box-shadow:0 5px 13px rgba(67,137,183,.25); font-size:11px; font-weight:800; letter-spacing:1.4px; cursor:pointer; }
+.invitation-claim:active { transform:scale(.98); }
+.invitation-proof { display:none; margin:13px 4px 0; color:#263746; font-size:12px; line-height:1.7; }
+.invitation-proof strong { color:#17232D; }
+.day-ten-content.is-claimed .invitation-acceptance,.day-ten-content.is-claimed .invitation-proof { display:block; }
+.day-ten-content.is-claimed .invitation-claim { display:none; }
+
+@media(max-width:360px) {
+    .container { padding-left: 11px; padding-right: 11px; }
+    .calendar { gap: 7px; }
+    .day { padding: 8px; border-radius: 9px; }
+    .modal { padding: 12px; }
+    .modal-box { padding: 30px 20px; max-height: 92vh; }
+    .music-player { padding: 13px; }
+    .jar-glass { transform: scale(.94); transform-origin: top center; margin-bottom: -12px; }
+    .puzzle-entry { right: -4px; font-size: 9px; padding: 8px 9px; }
+    .puzzle-piece { width: 68px; height: 68px; }
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+    <header class="header">
+        <button class="puzzle-entry" id="puzzleEntry" type="button">
+            <span class="puzzle-symbol">🧩</span> Une las piezas
+        </button>
+        <p class="header-small">UN REGALO PARA</p>
+        <h1>Francheska</h1>
+        <p class="dedication">
+            Este diciembre, cada día tienes una sorpresa
+            esperándote. 24 días para recordarte lo mucho
+            que te amo preciosa.
+        </p>
+        <p class="signature">Con cariño, Ronal ❤️</p>
+        <p class="month">DICIEMBRE 2026</p>
+    </header>
+
+    <section class="calendar" id="calendar"></section>
+    <p class="footer" id="footer">Cada día es una nueva sorpresa para ti ❤️</p>
+</main>
+
+<!-- VENTANA DE REGALO -->
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <button class="close" id="close" aria-label="Cerrar">×</button>
+        <div class="heart" id="modalHeart">❤️</div>
+        <p class="modal-subtitle" id="subtitle">UNA SORPRESA PARA TI</p>
+        <h2 id="title">¡Hola, preciosa!</h2>
+
+        <img src="assets/fotos/dia01.jpg" alt="La fotografía donde comenzó nuestra historia" class="gift-image" id="giftImage">
+
+        <div class="music-player" id="musicPlayer">
+            <img src="assets/fotos/portada03.jpg" alt="Portada de Emociones" class="music-cover">
+            <p class="music-label">UNA CANCIÓN PARA NOSOTROS</p>
+            <h3 class="music-title">Emociones</h3>
+            <p class="music-artist">Hades66</p>
+            <div class="music-controls">
+                <button class="play-button" id="playButton" type="button" aria-label="Reproducir canción">▶</button>
+                <div class="music-progress-area">
+                    <input type="range" class="music-progress" id="musicProgress" min="0" max="100" value="0" step="0.1" aria-label="Progreso de la canción">
+                    <div class="music-times"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="day-three-dedication" id="dayThreeDedication">
+            <h3>Esta canción siempre será tuya ❤️</h3>
+            <p>Mi preciosa Francheska:</p>
+            <p>¿Te acuerdas de esta canción?</p>
+            <p>Esta fue la primera canción que te dediqué como tal. De hecho, ¿recuerdas aquel regalo que te hice en el que te dejé un código de Spotify? Pues ese código te llevaba directamente a esta canción. No sé si todavía lo recuerdas, pero para mí es un recuerdo muy bonito.</p>
+            <p>Quiero que sepas que esta canción siempre será tuya. Cada vez que la escuche, inevitablemente voy a pensar en ti, porque hay canciones que terminan teniendo un significado especial por la persona a la que nos recuerdan, y esta siempre me va a recordar a ti.</p>
+            <p>También me gusta mucho lo que transmite. Esa idea de que, aunque las circunstancias no siempre sean las mejores, todo forma parte del proceso y que, por difícil que se pongan las cosas, siempre pueden venir tiempos mejores.</p>
+            <p>Y hay algo en particular que quiero que tengas muy presente, por ti meto las manos al fuego, sin importar el suceso ni lo difícil que pueda llegar a ser la situación. Porque quiero que sepas que estoy contigo, que creo en nosotros y que, pase lo que pase, siempre voy a querer seguir construyendo esta historia a tu lado.</p>
+            <p>Así que, cada vez que escuches esta canción, recuerda que hay alguien que inevitablemente piensa en ti cuando suena.</p>
+            <p><strong>Esta siempre será nuestra canción, preciosa. 🩵</strong></p>
+            <p class="dedication-signature"><em>Con amor, Ronal.</em></p>
+        </div>
+
+        <!-- REGALO DÍA 6: GOMITAS TRULULU SABOR FRESA -->
+        <div class="day-six-content" id="daySixContent">
+            <img class="day-six-illustration" src="assets/fotos/dia06.png" alt="Foto de las gomitas Trululu">
+            <p class="day-six-message">Espera hasta el 24 para reclamarlo preciosa.</p>
+        </div>
+
+        <!-- REGALO DÍA 12: LABIAL GLOSS -->
+        <div class="day-six-content day-twelve-content" id="dayTwelveContent">
+            <img class="day-six-illustration" src="assets/fotos/dia12.png" alt="Ilustración de un labial gloss">
+            <p class="day-six-message">Espera hasta el 24 para reclamarlo preciosa.</p>
+        </div>
+
+        <!-- REGALO DÍA 13: CHOCOLATE -->
+        <div class="day-six-content day-thirteen-content" id="dayThirteenContent">
+            <img class="day-six-illustration" src="assets/fotos/dia13.png" alt="Ilustración de un chocolate">
+            <p class="day-six-message">Espera hasta el 24 para reclamarlo preciosa.</p>
+        </div>
+
+        <!-- REGALO DÍA 16: RÍMEL -->
+        <div class="day-six-content day-sixteen-content" id="daySixteenContent">
+            <img class="day-six-illustration" src="assets/fotos/dia16.jpg" alt="Foto de un rímel">
+            <p class="day-six-message">Espera hasta el 24 para reclamarlo preciosa.</p>
+        </div>
+
+        <!-- REGALO DÍA 18: CAJA DE FLIPS -->
+        <div class="day-six-content day-eighteen-content" id="dayEighteenContent">
+            <img class="day-six-illustration" src="assets/fotos/dia18.jpg" alt="Foto de una caja de Flips">
+            <p class="day-six-message">Espera hasta el 24 para reclamarlo preciosa.</p>
+        </div>
+
+        <!-- REGALO DÍA 20: MINI VENTILADOR DE MANO -->
+        <div class="day-six-content day-twenty-content" id="dayTwentyContent">
+            <img class="day-six-illustration" src="assets/fotos/dia20.jpg" alt="Foto de un mini ventilador de mano">
+            <p class="day-six-message">Espera hasta el 24 para reclamarlo preciosa.</p>
+        </div>
+
+        <!-- REGALO DÍA 22: HOJITAS ANTIBRILLO -->
+        <div class="day-six-content day-twenty-two-content" id="dayTwentyTwoContent">
+            <img class="day-six-illustration" src="assets/fotos/dia22.jpg" alt="Foto de unas hojitas antibrillo">
+            <p class="day-six-message">Espera hasta el 24 para reclamarlo preciosa.</p>
+        </div>
+
+        <!-- REGALO DÍA 15: POEMA -->
+        <div class="day-fifteen-poem" id="dayFifteenPoem">
+            <p class="poem-greeting">Para mi preciosa Francheska:</p>
+            <p>No sé en qué momento sucedió,
+ni cuándo mi corazón te eligió,
+pero entre tantas personas en el mundo,
+fuiste tú quien mi vida iluminó.</p>
+            <p>Me encanta mirarte cuando sonríes,
+escucharte hablar sin tener final,
+abrazarte y sentir que por un instante
+no existe nada más que nuestro lugar.</p>
+            <p>Me gustan tus gestos, tus ocurrencias,
+esa forma tan tuya de ser,
+tus pequeñas locuras y tus detalles,
+hasta las cosas que no puedes ver.</p>
+            <p>Y si algún día pudieras mirarte
+a través de mis ojos por un momento,
+entenderías por qué te admiro tanto
+y por qué amarte es mi sentimiento más sincero.</p>
+            <p>No prometo que todo sea perfecto,
+ni que nunca lleguen días de dificultad,
+pero sí prometo tomar tu mano
+y elegirte una y otra vez, sin dudar.</p>
+            <p>Porque no quiero solamente tus días bonitos,
+también quiero acompañarte en los demás,
+ser quien te abrace cuando estés cansada
+y quien te recuerde cuánto vales de verdad.</p>
+            <p>Y si me preguntaran qué es lo más bonito
+que la vida algún día me pudo conceder,
+no tendría que pensarlo demasiado:
+<strong>lo más bonito fue encontrarte y poderte querer.</strong></p>
+            <p>Gracias por ser tú, preciosa,
+por existir y por estar junto a mí.
+Si pudiera volver a comenzar mi historia,
+mil veces volvería a elegirte a ti.</p>
+            <p class="poem-ending">Te amo muchísimo, Francheska. 🩵</p>
+        </div>
+
+        <!-- REGALO DÍA 4: FRASCO -->
+        <div class="day-four-content" id="dayFourContent">
+            <button class="jar-button" id="jarButton" type="button" aria-label="Presiona el frasco para descubrir una cosa que amo de ti">
+                <div class="jar-lid"></div><div class="jar-neck"></div>
+                <div class="jar-glass">
+                    <div class="jar-rolls">
+                        <span class="jar-paper" style="--tilt:-12deg"></span><span class="jar-paper" style="--tilt:8deg"></span>
+                        <span class="jar-paper" style="--tilt:-5deg"></span><span class="jar-paper" style="--tilt:13deg"></span>
+                        <span class="jar-paper" style="--tilt:-9deg"></span><span class="jar-paper" style="--tilt:6deg"></span>
+                        <span class="jar-paper" style="--tilt:-14deg"></span><span class="jar-paper" style="--tilt:10deg"></span>
+                        <span class="jar-paper" style="--tilt:-4deg"></span><span class="jar-paper" style="--tilt:12deg"></span>
+                    </div>
+                    <div class="jar-label"><span class="jar-label-small">PARA TI, PRECIOSA</span><strong>10 cosas<br>que amo de ti</strong></div>
+                    <span class="jar-heart">❤️</span><span class="jar-shine"></span>
+                </div>
+            </button>
+            <p class="jar-instruction"><strong>Presiona el frasco</strong> para descubrir los papelitos con las cosas que amo de ti. ❤️</p>
+        </div>
+
+        <!-- PIEZAS DÍAS 5, 9, 11, 14, 17, 19, 21, 23 Y 24 -->
+        <div class="piece-gift" id="pieceGift">
+            <button class="piece-claim" id="claimPiece" type="button" aria-label="Presiona para reclamar esta pieza">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <path class="piece-shape" d="M18 18 H43 C39 7 47 1 57 1 C68 1 76 8 72 18 H102 Q108 18 108 24 V49 C119 45 126 53 126 63 C126 74 118 81 108 76 V102 Q108 108 102 108 H77 C82 119 74 126 63 126 C52 126 45 118 50 108 H18 Q12 108 12 102 V77 C1 82 -6 74 -6 63 C-6 52 2 45 12 50 V24 Q12 18 18 18 Z" fill="#D9B66F" stroke="#A77A35" stroke-width="3" transform="translate(6 0)"/>
+                    <path d="M28 29 L42 29 M83 29 L96 29 M28 91 L42 91 M83 91 L96 91" stroke="#F7E5B5" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+                    <text x="60" y="70" text-anchor="middle" font-size="31" fill="#68471F">🧩</text>
+                </svg>
+            </button>
+            <p class="piece-instruction" id="pieceInstruction">
+                ¡Has encontrado una pieza de nuestro rompecabezas!<br>
+                <strong>Presiona la pieza para reclamarla</strong> y añadirla a tu colección. Sigue encontrando las demás para descubrir tu regalo sorpresa. 🩵
+            </p>
+            <p class="claimed-note" id="claimedNote">¡Esta pieza ya forma parte de tu colección! 🩵</p>
+        </div>
+
+
+        <!-- REGALO DÍA 7: CUPÓN PERSONALIZADO -->
+        <div class="day-seven-content" id="daySevenContent">
+            <p class="coupon-intro">Hay algo que quiero regalarte… y puedes elegirlo tú. Escribe lo que quieras pedirme, preciosa. ❤️</p>
+            <form class="coupon-form" id="couponForm">
+                <textarea class="coupon-input" id="couponWishInput" maxlength="500" placeholder="Escribe aquí lo que quieres…" aria-label="Escribe lo que quieres pedir"></textarea>
+                <p class="coupon-error" id="couponError">Escribe tu deseo antes de canjear el cupón. ❤️</p>
+                <button class="coupon-redeem" type="submit">CANJEAR CUPÓN ❤️</button>
+            </form>
+            <div class="coupon-result" id="couponResult" aria-live="polite">
+                <div class="coupon-ticket">
+                    <p class="coupon-ticket-top">UN REGALO ESPECIAL PARA TI</p>
+                    <h3 class="coupon-ticket-title">VALE POR LO QUE TÚ QUIERAS ❤️</h3>
+                    <hr class="coupon-ticket-divider">
+                    <p class="coupon-ticket-label">ESTE CUPÓN ES VÁLIDO POR:</p>
+                    <p class="coupon-wish" id="couponWishText"></p>
+                    <hr class="coupon-ticket-divider">
+                    <p class="coupon-ticket-footer">Con todo mi amor, Ronal 🩵</p>
+                </div>
+                <p class="coupon-validity">Para que este cupón sea válido, debes tomarle una captura de pantalla y enviármela. ❤️</p>
+                <button class="coupon-edit" id="couponEdit" type="button">Editar mi deseo</button>
+            </div>
+        </div>
+
+        <!-- REGALO DÍA 8: UN RECUERDO DE NOSOTROS -->
+        <div class="day-eight-content" id="dayEightContent">
+            <div class="memory-gallery">
+                <figure class="memory-item">
+                    <img src="assets/fotos/dia08.jpg" alt="Recuerdo de nuestra salida a Wings" loading="lazy">
+                </figure>
+                <figure class="memory-item">
+                    <video controls playsinline preload="metadata">
+                        <source src="assets/videos/dia08_2.mp4" type="video/mp4">
+                        Tu navegador no puede reproducir este video.
+                    </video>
+                </figure>
+                <figure class="memory-item">
+                    <img src="assets/fotos/dia08_1.jpg" alt="Otro recuerdo de nuestro día en Wings" loading="lazy">
+                </figure>
+                <figure class="memory-item">
+                    <video controls playsinline preload="metadata">
+                        <source src="assets/videos/dia08_3.mp4" type="video/mp4">
+                        Tu navegador no puede reproducir este video.
+                    </video>
+                </figure>
+            </div>
+            <div class="day-eight-dedication">
+                <h3>Nuestro lugar de confianza</h3>
+                <p>¿Te acuerdas de nuestras salidas a Wings? La verdad es que siempre me ha gustado ir a comer contigo a ese lugar. La comida es muy rica, pero lo mejor de todo siempre ha sido poder disfrutarla a tu lado.</p>
+                <p>Cada vez que salíamos a comer, casi siempre terminábamos yendo allí. Se convirtió en nuestro sitio de confianza, ese lugar al que siempre íbamos porque sabíamos que íbamos a pasar un buen rato.</p>
+                <p>Y cómo olvidar que casi siempre me tocaba comerme prácticamente todo porque tú quedabas llena con apenas probar dos piezas de comida JAJAJA, Mientras tanto, tú te encargabas de hablarme, contarme muchísimas cosas y chismear conmigo en todo momento. Y aunque quizás para ti sea algo normal, quiero que sepas que esas conversaciones son de las cosas que más disfruto cuando estoy contigo.</p>
+                <p>Son momentos sencillos, pero que para mí significan muchísimo. Porque no importa tanto dónde estemos ni qué estemos haciendo, sino poder compartir ese tiempo contigo, escucharte hablar de tus cosas y disfrutar de tu compañía.</p>
+                <p>Espero que podamos volver muchas veces mas a comer ahí, seguir teniendo esas salidas, esas conversaciones y esos pequeños momentos que tanto me gustan.</p>
+                <p>Porque ese sitio siempre será especial para mí, porque es nuestro lugar, uno de esos sitios que guardan un pedacito de nuestra historia.</p>
+                <p class="memory-last-line"><strong>Ese lugar siempre será de nosotros, preciosa.</strong> 🩵</p>
+            </div>
+        </div>
+
+
+        <!-- REGALO DÍA 10: INVITACIÓN A WINGS POR NUESTROS DOS AÑOS -->
+        <div class="day-ten-content" id="dayTenContent">
+            <div class="invitation-card" id="anniversaryInvitation">
+                <div class="invitation-sparkle">✦ ♡ ✦</div>
+                <p class="invitation-kicker">UNA INVITACIÓN MUY ESPECIAL</p>
+                <h3 class="invitation-heading">Tenemos una cita</h3>
+                <p class="invitation-subheading">PARA CELEBRAR NUESTROS 2 AÑOS</p>
+                <div class="invitation-rule"></div>
+                <p class="invitation-to">ESTÁS INVITADA, PRECIOSA</p>
+                <p class="invitation-name">Francheska 🩵</p>
+                <p class="invitation-copy">Quiero invitarte a volver a nuestro lugar de confianza, compartir una comida rica, hablar de nuestras cosas y seguir creando recuerdos juntos.</p>
+                <div class="invitation-place">Wings</div>
+                <p class="invitation-date">LA FECHA LA ELEGIMOS JUNTOS</p>
+                <p class="invitation-phrase">Una cita más, un recuerdo más y muchos momentos que faltan por vivir.</p>
+                <p class="invitation-signoff">Con todo mi amor, Ronal ❤️</p>
+                <div class="invitation-acceptance" id="invitationAcceptance">INVITACIÓN ACEPTADA <span>Francheska ♡</span></div>
+            </div>
+            <button class="invitation-claim" id="claimInvitation" type="button">RECLAMAR INVITACIÓN 🩵</button>
+            <p class="invitation-proof"><strong>¡Invitación oficialmente reclamada!</strong><br>Tómale una captura de pantalla a tu invitación y envíamela para que quede oficialmente reclamada. ❤️</p>
+        </div>
+
+        <p class="modal-message" id="message">Aquí aparecerán tus sorpresas.</p>
+        <p class="modal-signature" id="modalSignature">CON CARIÑO, RONAL ❤️</p>
+    </div>
+</div>
+
+<!-- VENTANA INDIVIDUAL DE CADA PAPELITO -->
+<div class="note-overlay" id="noteOverlay">
+    <div class="note-card">
+        <button class="note-close" id="noteClose" type="button" aria-label="Cerrar papelito">×</button>
+        <p class="note-number" id="noteNumber">PAPELITO 1 DE 10</p>
+        <div class="note-decoration">💌</div>
+        <p class="note-text" id="noteText">amo tu forma de ser</p>
+    </div>
+</div>
+
+<!-- VENTANA DE AVISOS DEL REGALO FINAL -->
+<div class="final-notice-overlay" id="finalNoticeOverlay" aria-hidden="true">
+    <div class="final-notice-card" role="dialog" aria-modal="true" aria-labelledby="finalNoticeTitle">
+        <button class="final-notice-close" id="finalNoticeClose" type="button" aria-label="Cerrar">×</button>
+        <div class="final-notice-icon" id="finalNoticeIcon">🎁</div>
+        <h3 id="finalNoticeTitle">¡Una sorpresa para ti!</h3>
+        <p id="finalNoticeText"></p>
+        <button class="final-notice-ok" id="finalNoticeOk" type="button">ENTENDIDO ❤️</button>
+    </div>
+</div>
+
+<!-- VENTANA CON EL REGALO FINAL -->
+<div class="final-gift-overlay" id="finalGiftOverlay" aria-hidden="true">
+    <div class="final-gift-card" role="dialog" aria-modal="true" aria-labelledby="finalGiftHeading">
+        <button class="final-gift-close" id="finalGiftClose" type="button" aria-label="Cerrar">×</button>
+        <div class="final-gift-decoration">🎄❤️</div>
+        <h3 id="finalGiftHeading">¡Tu último regalo, preciosa!</h3>
+        <img class="final-gift-image" src="assets/fotos/sorpresa_final.jpg" alt="Peluche de osito Cariñosito, el regalo final de Navidad">
+        <p class="final-gift-message">Este es tu regalo del día 24, mi preciosa. Espero de todo corazón que te haya gustado el calendario de Adviento que preparé para ti y que hayas disfrutado cada sorpresa y cada parte de esta experiencia. Lo hice con muchísimo amor, pensando en ti y en todas las sonrisas que quería regalarte. Te amo muchísimo y te deseo una muy feliz Navidad. Que nunca te falten motivos para sonreír. ❤️</p>
+        <button class="final-rewards-button" id="claimAllRewards" type="button">reclamar todas mis recompensas</button>
+    </div>
+</div>
+
+<!-- PESTAÑA UNE LAS PIEZAS -->
+<section class="puzzle-screen" id="puzzleScreen" aria-hidden="true">
+    <div class="puzzle-inner">
+        <button class="puzzle-back" id="puzzleBack" type="button">← Volver al calendario</button>
+        <h2 class="puzzle-heading">Une las piezas 🧩</h2>
+        <p class="puzzle-subheading">REÚNE LAS 9 PIEZAS PARA DESCUBRIR TU REGALO SORPRESA</p>
+        <p class="puzzle-progress" id="puzzleProgress">Piezas reclamadas: 0 de 9</p>
+
+        <div class="puzzle-board" id="puzzleBoard" aria-label="Tablero de rompecabezas de nueve espacios">
+            <div class="puzzle-slot" data-slot="0" aria-label="Espacio 1"></div>
+            <div class="puzzle-slot" data-slot="1" aria-label="Espacio 2"></div>
+            <div class="puzzle-slot" data-slot="2" aria-label="Espacio 3"></div>
+            <div class="puzzle-slot" data-slot="3" aria-label="Espacio 4"></div>
+            <div class="puzzle-slot" data-slot="4" aria-label="Espacio 5"></div>
+            <div class="puzzle-slot" data-slot="5" aria-label="Espacio 6"></div>
+            <div class="puzzle-slot" data-slot="6" aria-label="Espacio 7"></div>
+            <div class="puzzle-slot" data-slot="7" aria-label="Espacio 8"></div>
+            <div class="puzzle-slot" data-slot="8" aria-label="Espacio 9"></div>
+        </div>
+
+        <h3 class="collection-title">Tus piezas encontradas</h3>
+        <p class="collection-help">Mantén presionada una pieza y arrástrala hasta el lugar donde quieras colocarla. También puedes tocar primero la pieza y después el espacio del tablero.</p>
+        <div class="piece-tray" id="pieceTray">
+            <p class="piece-tray-empty" id="pieceTrayEmpty">Todavía no has reclamado ninguna pieza.</p>
+        </div>
+
+        <div class="puzzle-reveal" id="puzzleReveal">
+            <div class="reveal-icon">🎁</div>
+            <h3>¡Lo conseguiste, preciosa!</h3>
+            <p>Has reunido todas las piezas y completado nuestro rompecabezas. Ahora sí, llegó el momento de descubrir tu regalo sorpresa. ❤️</p>
+            <div class="final-discovery-prompt" id="finalDiscoveryPrompt">
+                <p>¡Es momento de descubrir tu regalo! ❤️</p>
+                <button class="final-discover-button" id="discoverFinalGift" type="button">toca para reclamar último regalo</button>
+            </div>
+        </div>
+        <p class="puzzle-reset-hint">Tu colección y el progreso del rompecabezas se guardan automáticamente en este dispositivo.</p>
+    </div>
+</section>
+
+<!-- AUDIO DÍA 3 -->
+<audio id="dayThreeAudio" preload="metadata">
+    <source src="assets/musica/dia03.mp3" type="audio/mpeg">
+    Tu navegador no puede reproducir este audio.
+</audio>
+
+
+<script>
+/* ===== CONFIGURACIÓN ===== */
+const TOTAL = 24;
+const STORAGE_KEY = "francheska_opened_2026_v27";
+const PIECES_KEY = "francheska_puzzle_claimed_2026_v20";
+const PLACEMENTS_KEY = "francheska_puzzle_placements_2026_v20";
+const PIECE_DAYS = [5, 9, 11, 14, 17, 19, 21, 23, 24];
+
+const calendar = document.getElementById("calendar");
+const modal = document.getElementById("modal");
+const giftImage = document.getElementById("giftImage");
+const messageElement = document.getElementById("message");
+const modalSignature = document.getElementById("modalSignature");
+const musicPlayer = document.getElementById("musicPlayer");
+const dayThreeDedication = document.getElementById("dayThreeDedication");
+const dayFourContent = document.getElementById("dayFourContent");
+const daySevenContent = document.getElementById("daySevenContent");
+const dayEightContent = document.getElementById("dayEightContent");
+const dayTenContent = document.getElementById("dayTenContent");
+const daySixContent = document.getElementById("daySixContent");
+const dayTwelveContent = document.getElementById("dayTwelveContent");
+const dayThirteenContent = document.getElementById("dayThirteenContent");
+const daySixteenContent = document.getElementById("daySixteenContent");
+const dayEighteenContent = document.getElementById("dayEighteenContent");
+const dayTwentyContent = document.getElementById("dayTwentyContent");
+const dayTwentyTwoContent = document.getElementById("dayTwentyTwoContent");
+const dayFifteenPoem = document.getElementById("dayFifteenPoem");
+const claimInvitationButton = document.getElementById("claimInvitation");
+const couponForm = document.getElementById("couponForm");
+const couponWishInput = document.getElementById("couponWishInput");
+const couponError = document.getElementById("couponError");
+const couponResult = document.getElementById("couponResult");
+const couponWishText = document.getElementById("couponWishText");
+const couponEdit = document.getElementById("couponEdit");
+const pieceGift = document.getElementById("pieceGift");
+const claimPieceButton = document.getElementById("claimPiece");
+const pieceInstruction = document.getElementById("pieceInstruction");
+const claimedNote = document.getElementById("claimedNote");
+const noteOverlay = document.getElementById("noteOverlay");
+const noteNumber = document.getElementById("noteNumber");
+const noteText = document.getElementById("noteText");
+const jarButton = document.getElementById("jarButton");
+const audio = document.getElementById("dayThreeAudio");
+const playButton = document.getElementById("playButton");
+const musicProgress = document.getElementById("musicProgress");
+const currentTimeElement = document.getElementById("currentTime");
+const durationElement = document.getElementById("duration");
+const puzzleEntry = document.getElementById("puzzleEntry");
+const puzzleScreen = document.getElementById("puzzleScreen");
+const puzzleBack = document.getElementById("puzzleBack");
+const puzzleProgress = document.getElementById("puzzleProgress");
+const pieceTray = document.getElementById("pieceTray");
+const pieceTrayEmpty = document.getElementById("pieceTrayEmpty");
+const puzzleReveal = document.getElementById("puzzleReveal");
+const finalNoticeOverlay = document.getElementById("finalNoticeOverlay");
+const finalNoticeTitle = document.getElementById("finalNoticeTitle");
+const finalNoticeText = document.getElementById("finalNoticeText");
+const finalNoticeIcon = document.getElementById("finalNoticeIcon");
+const claimAllRewards = document.getElementById("claimAllRewards");
+const finalGiftOverlay = document.getElementById("finalGiftOverlay");
+const discoverFinalGift = document.getElementById("discoverFinalGift");
+
+function openFinalGift() {
+    finalGiftOverlay.classList.add("active");
+    finalGiftOverlay.setAttribute("aria-hidden", "false");
+}
+function closeFinalGift() {
+    finalGiftOverlay.classList.remove("active");
+    finalGiftOverlay.setAttribute("aria-hidden", "true");
+}
+discoverFinalGift.addEventListener("click", openFinalGift);
+document.getElementById("finalGiftClose").addEventListener("click", closeFinalGift);
+finalGiftOverlay.addEventListener("click", event => { if (event.target === finalGiftOverlay) closeFinalGift(); });
+
+function showFinalNotice(title, message, icon = "🎁") {
+    finalNoticeTitle.textContent = title;
+    finalNoticeText.textContent = message;
+    finalNoticeIcon.textContent = icon;
+    finalNoticeOverlay.classList.add("active");
+    finalNoticeOverlay.setAttribute("aria-hidden", "false");
+}
+function closeFinalNotice() {
+    finalNoticeOverlay.classList.remove("active");
+    finalNoticeOverlay.setAttribute("aria-hidden", "true");
+}
+document.getElementById("finalNoticeClose").addEventListener("click", closeFinalNotice);
+document.getElementById("finalNoticeOk").addEventListener("click", closeFinalNotice);
+finalNoticeOverlay.addEventListener("click", event => { if (event.target === finalNoticeOverlay) closeFinalNotice(); });
+claimAllRewards.addEventListener("click", function() {
+    closeFinalGift();
+    showFinalNotice(
+        "¡Recompensas canjeadas! 🎁",
+        "Tus recompensas ha sido canjeadas, toma captura de pantalla y envíamela. ❤️",
+        "💝"
+    );
+});
+
+let isAnimating = false;
+let currentDayForPiece = null;
+let currentNoteIndex = 0;
+let selectedPiece = null;
+let activePointerPiece = null;
+let pointerStart = null;
+
+/* ===== DIEZ COSAS QUE AMO DE TI ===== */
+const thingsILove = [
+    "amo tu forma de ser",
+    "amo tus abrazos",
+    "amo tu sonrisa",
+    "amo tus locuras",
+    "amo la manera en la que me miras",
+    "amo tu forma de expresarte",
+    "amo lo segura y la determinación que tienes al hacer la cosas",
+    "amo verte cuando estás feliz",
+    "amo tus besos",
+    "amo tu lado amoroso"
+];
+
+/* ===== ALMACENAMIENTO SEGURO ===== */
+function readArray(key) {
+    try {
+        const value = JSON.parse(localStorage.getItem(key) || "[]");
+        return Array.isArray(value) ? value : [];
+    } catch (error) { return []; }
+}
+function getOpenedDays() {
+    return readArray(STORAGE_KEY).filter(day => Number.isInteger(day) && day >= 1 && day <= TOTAL);
+}
+function saveOpenedDay(day) {
+    const opened = new Set(getOpenedDays());
+    opened.add(day);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...opened]));
+}
+function getClaimedPieces() {
+    return [...new Set(readArray(PIECES_KEY).filter(day => PIECE_DAYS.includes(day)))];
+}
+function saveClaimedPiece(day) {
+    const claimed = new Set(getClaimedPieces());
+    claimed.add(day);
+    localStorage.setItem(PIECES_KEY, JSON.stringify([...claimed]));
+}
+function getPlacements() {
+    try {
+        const value = JSON.parse(localStorage.getItem(PLACEMENTS_KEY) || "{}");
+        return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+    } catch (error) { return {}; }
+}
+function savePlacements(placements) {
+    localStorage.setItem(PLACEMENTS_KEY, JSON.stringify(placements));
+}
+
+/* ===== CHECKS DEL CALENDARIO ===== */
+function isDayAvailable(day) {
+    // El calendario corresponde a diciembre de 2026 y utiliza la fecha local del dispositivo.
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth(); // 0 = enero, 11 = diciembre
+    if (year < 2026 || (year === 2026 && month < 11)) return false;
+    if (year === 2026 && month === 11) return now.getDate() >= day;
+    // Después de diciembre de 2026, el calendario permanece disponible.
+    return true;
+}
+
+function updateOpenedCards() {
+    const opened = getOpenedDays();
+    document.querySelectorAll(".day").forEach(card => {
+        const day = Number(card.dataset.day);
+        card.classList.toggle("opened", opened.includes(day));
+        card.classList.toggle("locked", !isDayAvailable(day));
+        card.setAttribute("aria-disabled", String(!isDayAvailable(day)));
+        card.setAttribute("aria-label", isDayAvailable(day)
+            ? `Regalo del ${day} de diciembre${opened.includes(day) ? ', abierto' : ''}`
+            : `Regalo del ${day} de diciembre, bloqueado hasta ese día`);
+    });
+}
+
+/* ===== ORDEN DEL CALENDARIO ===== */
+const dayOrder = [
+    7, 2, 19, 11,
+    4, 23, 1, 15,
+    9, 18, 5, 21,
+    13, 3, 24, 8,
+    16, 10, 22, 6,
+    20, 12, 17, 14
+];
+
+/* ===== CREAR CALENDARIO ===== */
+function createCalendar() {
+    const colors = ["red", "white", "darkred", "cream"];
+    dayOrder.forEach(dayNumber => {
+        const card = document.createElement("button");
+        card.className = "day " + colors[(dayNumber - 1) % colors.length];
+        card.type = "button";
+        card.dataset.day = dayNumber;
+        if (dayNumber === 10) card.classList.add("ten");
+        if (dayNumber === 24) card.classList.add("twentyfour");
+        card.textContent = dayNumber;
+        const lock = document.createElement("span");
+        lock.className = "day-lock";
+        lock.textContent = "🔒";
+        lock.setAttribute("aria-hidden", "true");
+        card.appendChild(lock);
+        card.onclick = () => openDay(dayNumber, card);
+        calendar.appendChild(card);
+    });
+    updateOpenedCards();
+}
+
+/* ===== ABRIR CASILLAS: SOLO EN SU DÍA ===== */
+function openDay(day, card) {
+    if (!isDayAvailable(day)) {
+        showFinalNotice(
+            "¡Un poquito de paciencia, preciosa! ❤️",
+            `Tu regalo del día ${day} estará disponible el ${day} de diciembre. ¡Vuelve ese día para descubrirlo!`,
+            "🔒"
+        );
+        return;
+    }
+    if (isAnimating || modal.classList.contains("active") || puzzleScreen.classList.contains("active")) return;
+    isAnimating = true;
+    card.classList.add("opening");
+    setTimeout(() => {
+        card.classList.remove("opening");
+        saveOpenedDay(day);
+        updateOpenedCards();
+        showDayContent(day);
+        isAnimating = false;
+    }, 650);
+}
+
+/* ===== CONTENIDO DÍA 1 ===== */
+function showDayOne() {
+    document.getElementById("subtitle").textContent = "¿RECUERDAS ESTE DÍA?";
+    document.getElementById("title").textContent = "Donde comenzó nuestra historia";
+    giftImage.style.display = "block";
+    messageElement.classList.add("day-one-message");
+    messageElement.textContent =
+`Me pongo a recordar cómo comenzó todo y no puedo evitar sonreír. Recuerdo lo nervioso que estaba aquel día. Tenía algo preparado para ti desde hace tiempo, un regalo que había hecho con mucha ilusión y que solamente estaba esperando el momento perfecto para entregártelo. Y, sin darme cuenta, ese momento había llegado, ese día.
+
+Recuerdo que cuando llegó la hora de preguntarte si podía ser tu novio, los nervios me ganaron tanto que ni siquiera me salían las palabras. Tenía tantas cosas en mi cabeza y tantas ganas de hacerlo bien que simplemente no sabía cómo decirlo. Pero tú, con solo mirarme, ya sabías lo que quería preguntarte.
+
+Y cuando me aceptaste y nos abrazamos, sentí una felicidad y una paz que difícilmente podría explicar con palabras. En ese instante supe que estaba con alguien con quien quería compartir muchísimas cosas, alguien con quien quería construir una historia y, sobre todo, alguien con quien quería pasar el resto de mi vida.
+
+Quiero que sepas que, si pudiera volver a ese día, volvería a ponerme nervioso, volvería a buscar las palabras aunque no las encuentre y volvería a elegirte a ti. Porque no cambiaría por nada aquel momento en el que comenzamos a ser nosotros.
+
+Gracias por haberme dicho que sí, preciosa. Y gracias por seguir escribiendo esta historia conmigo.
+
+Te amo muchísimo, Francheska. 🩵`;
+}
+
+/* ===== CONTENIDO DÍA 2 ===== */
+function showDayTwo() {
+    document.getElementById("subtitle").textContent = "UNA CARTA PARA TI";
+    document.getElementById("title").textContent = "Una carta para ti ❤️";
+    messageElement.classList.add("day-two-message");
+    messageElement.textContent =
+`Mi preciosa Francheska:
+
+A veces quisiera encontrar las palabras exactas para explicarte lo que significas para mí, pero siento que ninguna sería suficiente para describir todo lo que eres en mi vida.
+
+Te has convertido en mi lugar seguro, en esa persona a la que siempre quiero acudir, en mi apoyo y en una parte tan importante de cada uno de mis momentos felices. Si miro hacia atrás, muchos de los recuerdos más bonitos que tengo llevan algo de ti, y no sabes lo agradecido que estoy por eso.
+
+Quiero que sepas que amo absolutamente todo de ti. Amo cómo sonríes, cómo me miras, tus abrazos, tus caricias, tus ataques de amor y hasta cuando estás molesta. Amo cuando hablas de cualquier cosa, cuando me cuentas tus cosas y cuando simplemente eres tú. No sé cómo explicarlo, pero hasta los pequeños detalles que quizás tú no notas son cosas que me encantan y que hacen que me enamore cada día más de ti.
+
+Desde que llegaste a mi vida, muchas cosas han cambiado para mejor. Me has regalado momentos que guardaré siempre en mi corazón, has estado para mí incluso cuando las circunstancias no han sido las mejores y te has convertido en un apoyo que valoro muchísimo. Por eso, una de las cosas que más agradezco en esta vida es que nuestros caminos se hayan encontrado y que hoy pueda tenerte a mi lado.
+
+Quiero que nunca olvides lo muchísimo que te amo. Quiero que siempre sepas que estoy orgulloso de ti, de la persona que eres, de todo lo que has logrado y de todo lo que tienes planeado para tu futuro. Voy a estar apoyándote, celebrando tus logros y acompañándote en cada paso que pueda, porque quiero verte cumplir cada uno de tus sueños.
+
+Y si algún día las cosas se ponen difíciles, si tienes dudas o simplemente necesitas a alguien a tu lado, quiero que recuerdes que aquí voy a estar. No solamente en los días bonitos, sino también en aquellos en los que necesites un abrazo, un poquito de tranquilidad o alguien que te recuerde lo valiosa que eres.
+
+Gracias por aparecer en mi vida, por ser mi compañera, mi lugar seguro y por regalarme tantas razones para ser feliz.
+
+No olvides nunca que te amo muchísimo, preciosa, y que me siento muy afortunado de poder compartir mi vida contigo.
+
+Siempre voy a estar para ti. 🩵
+
+Con todo mi amor, Ronal.`;
+    modalSignature.style.display = "none";
+}
+
+/* ===== REPRODUCTOR ===== */
+function formatTime(seconds) {
+    if (!Number.isFinite(seconds)) return "0:00";
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
+    return minutes + ":" + String(remainingSeconds).padStart(2, "0");
+}
+function updateMusicProgress() {
+    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    musicProgress.value = (audio.currentTime / audio.duration) * 100;
+    currentTimeElement.textContent = formatTime(audio.currentTime);
+    durationElement.textContent = formatTime(audio.duration);
+}
+playButton.addEventListener("click", function() {
+    if (audio.paused) {
+        audio.play().then(() => {
+            playButton.textContent = "Ⅱ";
+            playButton.setAttribute("aria-label", "Pausar canción");
+        }).catch(error => {
+            console.log("No se pudo reproducir el audio:", error);
+            playButton.textContent = "▶";
+        });
+    } else {
+        audio.pause();
+        playButton.textContent = "▶";
+        playButton.setAttribute("aria-label", "Reproducir canción");
+    }
+});
+audio.addEventListener("loadedmetadata", () => durationElement.textContent = formatTime(audio.duration));
+audio.addEventListener("timeupdate", updateMusicProgress);
+musicProgress.addEventListener("input", function() {
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        audio.currentTime = (Number(musicProgress.value) / 100) * audio.duration;
+        currentTimeElement.textContent = formatTime(audio.currentTime);
+    }
+});
+audio.addEventListener("ended", function() {
+    playButton.textContent = "▶";
+    playButton.setAttribute("aria-label", "Reproducir canción");
+    musicProgress.value = 100;
+    currentTimeElement.textContent = formatTime(audio.duration);
+});
+function resetMusicPlayer() {
+    audio.pause();
+    audio.currentTime = 0;
+    playButton.textContent = "▶";
+    playButton.setAttribute("aria-label", "Reproducir canción");
+    musicProgress.value = 0;
+    currentTimeElement.textContent = "0:00";
+    durationElement.textContent = Number.isFinite(audio.duration) ? formatTime(audio.duration) : "0:00";
+}
+function showDayThree() {
+    document.getElementById("subtitle").textContent = "UNA CANCIÓN ESPECIAL";
+    document.getElementById("title").textContent = "Emociones ❤️";
+    musicPlayer.style.display = "block";
+    dayThreeDedication.style.display = "block";
+    messageElement.style.display = "none";
+    modalSignature.style.display = "none";
+    resetMusicPlayer();
+}
+
+/* ===== REGALO DÍA 6: GOMITAS ===== */
+function showDaySix() {
+    document.getElementById("subtitle").textContent = "UNA PEQUEÑA SORPRESA PARA TI";
+    document.getElementById("title").textContent = "¡Te han tocado unas gomitas!";
+    daySixContent.style.display = "block";
+    messageElement.style.display = "none";
+    modalSignature.style.display = "none";
+    document.getElementById("modalHeart").style.display = "none";
+}
+
+/* ===== REGALO DÍA 12: GLOSS ===== */
+function showDayTwelve() {
+    document.getElementById("subtitle").textContent = "UNA PEQUEÑA SORPRESA PARA TI";
+    document.getElementById("title").textContent = "¡Un gloss para ti!";
+    dayTwelveContent.style.display = "block";
+    messageElement.style.display = "none";
+    modalSignature.style.display = "none";
+    document.getElementById("modalHeart").style.display = "none";
+}
+
+/* ===== REGALO DÍA 13: CHOCOLATE ===== */
+function showDayThirteen() {
+    document.getElementById("subtitle").textContent = "UNA PEQUEÑA SORPRESA PARA TI";
+    document.getElementById("title").textContent = "¡Un chocolate para ti!";
+    dayThirteenContent.style.display = "block";
+    messageElement.style.display = "none";
+    modalSignature.style.display = "none";
+    document.getElementById("modalHeart").style.display = "none";
+}
+
+/* ===== REGALO DÍA 16: RÍMEL ===== */
+function showDaySixteen() {
+    document.getElementById("subtitle").textContent = "UNA PEQUEÑA SORPRESA PARA TI";
+    document.getElementById("title").textContent = "¡Un rímel para ti!";
+    daySixteenContent.style.display = "block";
+    messageElement.style.display = "none";
+    modalSignature.style.display = "none";
+    document.getElementById("modalHeart").style.display = "none";
+}
+
+/* ===== REGALO DÍA 18: CAJA DE FLIPS ===== */
+function showDayEighteen() {
+    document.getElementById("subtitle").textContent = "UNA PEQUEÑA SORPRESA PARA TI";
+    document.getElementById("title").textContent = "¡Una cajita de Flips para ti!";
+    dayEighteenContent.style.display = "block";
+    messageElement.style.display = "none";
+    modalSignature.style.display = "none";
+    document.getElementById("modalHeart").style.display = "none";
+}
+
+/* ===== REGALO DÍA 20: MINI VENTILADOR ===== */
+function showDayTwenty() {
+    document.getElementById("subtitle").textContent = "UNA PEQUEÑA SORPRESA PARA TI";
+    document.getElementById("title").textContent = "¡Un mini ventilador para ti!";
+    dayTwentyContent.style.display = "block";
+    messageElement.style.display = "none";
+    modalSignature.style.display = "none";
+    document.getElementById("modalHeart").style.display = "none";
+}
+
+/* ===== REGALO DÍA 22: HOJITAS ANTIBRILLO ===== */
+function showDayTwentyTwo() {
+    document.getElementById("subtitle").textContent = "UNA PEQUEÑA SORPRESA PARA TI";
+    document.getElementById("title").textContent = "¡Unas hojitas antibrillo para ti!";
+    dayTwentyTwoContent.style.display = "block";
+    messageElement.style.display = "none";
+    modalSignature.style.display = "none";
+    document.getElementById("modalHeart").style.display = "none";
+}
+
+/* ===== REGALO DÍA 15: POEMA ===== */
+function showDayFifteen() {
+    document.getElementById("subtitle").textContent = "UNAS PALABRAS PARA TI";
+    document.getElementById("title").textContent = "En ti encontré mi lugar ❤️";
+    dayFifteenPoem.style.display = "block";
+    messageElement.style.display = "none";
+    modalSignature.style.display = "none";
+    document.getElementById("modalHeart").style.display = "none";
+}
+
+/* ===== FRASCO DÍA 4 ===== */
+function showDayFour() {
+    document.getElementById("subtitle").textContent = "10 RAZONES PARA TI";
+    document.getElementById("title").textContent = "10 cosas que amo de ti ❤️";
+    dayFourContent.style.display = "block";
+    messageElement.style.display = "none";
+    modalSignature.style.display = "none";
+    currentNoteIndex = 0;
+}
+function openNextNote() {
+    if (currentNoteIndex >= thingsILove.length) currentNoteIndex = 0;
+    const number = currentNoteIndex + 1;
+    noteNumber.textContent = "PAPELITO " + number + " DE 10";
+    noteText.textContent = thingsILove[currentNoteIndex];
+    noteOverlay.classList.add("active");
+    currentNoteIndex++;
+}
+function closeNote() { noteOverlay.classList.remove("active"); }
+jarButton.addEventListener("click", openNextNote);
+document.getElementById("noteClose").addEventListener("click", closeNote);
+noteOverlay.addEventListener("click", event => { if (event.target === noteOverlay) closeNote(); });
+
+/* ===== CUPÓN PERSONALIZADO DÍA 7 ===== */
+function showDaySeven() {
+    document.getElementById("subtitle").textContent = "UN DESEO HECHO REGALO";
+    document.getElementById("title").textContent = "VALE POR LO QUE TÚ QUIERAS ❤️";
+    daySevenContent.style.display = "block";
+    couponForm.style.display = "flex";
+    couponResult.style.display = "none";
+    couponWishInput.value = "";
+    couponError.style.display = "none";
+    messageElement.style.display = "none";
+    modalSignature.style.display = "none";
+}
+couponForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    const wish = couponWishInput.value.trim();
+    if (!wish) {
+        couponError.style.display = "block";
+        couponWishInput.focus();
+        return;
+    }
+    // textContent conserva literalmente el deseo escrito y evita interpretar HTML.
+    couponWishText.textContent = wish;
+    couponForm.style.display = "none";
+    couponError.style.display = "none";
+    couponResult.style.display = "block";
+    document.querySelector(".modal-box").scrollTop = 0;
+});
+couponEdit.addEventListener("click", function() {
+    couponForm.style.display = "flex";
+    couponResult.style.display = "none";
+    couponWishInput.focus();
+});
+
+/* ===== PIEZAS: DÍAS Y RECLAMO ===== */
+function showPieceDay(day) {
+    currentDayForPiece = day;
+    document.getElementById("subtitle").textContent = "UNA PIEZA PARA EL REGALO FINAL";
+    document.getElementById("title").textContent = "¡Has encontrado una pieza! 🧩";
+    pieceGift.style.display = "block";
+    messageElement.style.display = "none";
+    modalSignature.style.display = "none";
+
+    const alreadyClaimed = getClaimedPieces().includes(day);
+    claimPieceButton.classList.toggle("claimed", alreadyClaimed);
+    claimPieceButton.disabled = alreadyClaimed;
+    pieceInstruction.style.display = alreadyClaimed ? "none" : "block";
+    claimedNote.style.display = alreadyClaimed ? "block" : "none";
+}
+claimPieceButton.addEventListener("click", function() {
+    if (currentDayForPiece === null || getClaimedPieces().includes(currentDayForPiece)) return;
+    saveClaimedPiece(currentDayForPiece);
+    claimPieceButton.classList.add("claimed");
+    claimPieceButton.disabled = true;
+    pieceInstruction.style.display = "none";
+    claimedNote.style.display = "block";
+    updatePuzzleEntry();
+    renderPuzzle();
+    claimPieceButton.animate(
+        [{ transform: "scale(1)" }, { transform: "scale(1.22) rotate(12deg)" }, { transform: "scale(1)" }],
+        { duration: 420, easing: "ease-out" }
+    );
+    if (currentDayForPiece === 24) {
+        showFinalNotice(
+            "¡Encontraste la última pieza! 🧩",
+            "¡Ya tienes la pieza final! Tu último regalo del día 24 está en armar el rompecabezas. Ve al apartado «Une las piezas», coloca todas las piezas en su lugar y descubre tu sorpresa de Navidad. ❤️",
+            "🧩"
+        );
+    }
+});
+
+/* ===== RECUERDO DÍA 8 ===== */
+function showDayEight() {
+    document.getElementById("subtitle").textContent = "UN DÍA QUE SIEMPRE RECORDARÉ";
+    document.getElementById("title").textContent = "Un recuerdo de nosotros ❤️";
+    dayEightContent.style.display = "block";
+    messageElement.style.display = "none";
+    modalSignature.style.display = "none";
+}
+function stopDayEightVideos() {
+    dayEightContent.querySelectorAll("video").forEach(video => {
+        video.pause();
+        video.currentTime = 0;
+    });
+}
+
+function showDayTen() {
+    document.getElementById("subtitle").textContent = "NUESTRA SIGUIENTE AVENTURA";
+    document.getElementById("title").textContent = "Una cita para nosotros 🩵";
+    dayTenContent.classList.remove("is-claimed");
+    dayTenContent.style.display = "block";
+    messageElement.style.display = "none";
+    modalSignature.style.display = "none";
+}
+claimInvitationButton.addEventListener("click", function() {
+    dayTenContent.classList.add("is-claimed");
+    document.querySelector(".modal-box").scrollTop = 0;
+});
+
+/* ===== CONTENIDO DE CADA DÍA ===== */
+function showDayContent(day) {
+    giftImage.style.display = "none";
+    musicPlayer.style.display = "none";
+    dayThreeDedication.style.display = "none";
+    daySixContent.style.display = "none";
+    dayTwelveContent.style.display = "none";
+    dayThirteenContent.style.display = "none";
+    daySixteenContent.style.display = "none";
+    dayEighteenContent.style.display = "none";
+    dayTwentyContent.style.display = "none";
+    dayTwentyTwoContent.style.display = "none";
+    dayFifteenPoem.style.display = "none";
+    dayFourContent.style.display = "none";
+    daySevenContent.style.display = "none";
+    dayEightContent.style.display = "none";
+    dayTenContent.style.display = "none";
+    dayTenContent.classList.remove("is-claimed");
+    stopDayEightVideos();
+    pieceGift.style.display = "none";
+    messageElement.style.display = "block";
+    messageElement.classList.remove("day-one-message", "day-two-message");
+    modalSignature.style.display = "block";
+    document.getElementById("modalHeart").style.display = "block";
+
+    if (day === 1) { showDayOne(); showModal(); return; }
+    if (day === 2) { showDayTwo(); showModal(); return; }
+    if (day === 3) { showDayThree(); showModal(); return; }
+    if (day === 4) { showDayFour(); showModal(); return; }
+    if (day === 6) { showDaySix(); showModal(); return; }
+    if (day === 12) { showDayTwelve(); showModal(); return; }
+    if (day === 13) { showDayThirteen(); showModal(); return; }
+    if (day === 16) { showDaySixteen(); showModal(); return; }
+    if (day === 18) { showDayEighteen(); showModal(); return; }
+    if (day === 20) { showDayTwenty(); showModal(); return; }
+    if (day === 22) { showDayTwentyTwo(); showModal(); return; }
+    if (day === 15) { showDayFifteen(); showModal(); return; }
+    if (day === 7) { showDaySeven(); showModal(); return; }
+    if (day === 8) { showDayEight(); showModal(); return; }
+
+    if (PIECE_DAYS.includes(day)) {
+        showPieceDay(day);
+        showModal();
+        return;
+    }
+
+    if (day === 10) { showDayTen(); showModal(); return; }
+
+    document.getElementById("subtitle").textContent = "UNA SORPRESA PARA TI";
+    document.getElementById("title").textContent = `¡Tu regalo del día ${day}! ❤️`;
+    messageElement.textContent = "Aquí estará esperando la sorpresa que Ronal preparó especialmente para ti. ❤️";
+    showModal();
+}
+
+/* ===== MODAL ===== */
+function showModal() {
+    modal.classList.add("active");
+    document.querySelector(".modal-box").scrollTop = 0;
+}
+function closeModal() {
+    modal.classList.remove("active");
+    closeNote();
+    audio.pause();
+    playButton.textContent = "▶";
+    playButton.setAttribute("aria-label", "Reproducir canción");
+    stopDayEightVideos();
+}
+document.getElementById("close").onclick = closeModal;
+modal.onclick = event => { if (event.target === modal) closeModal(); };
+
+/* ===== BOTÓN Y PESTAÑA DEL ROMPECABEZAS ===== */
+function updatePuzzleEntry() {
+    // El acceso aparece únicamente cuando se reclama la primera pieza: la del día 5.
+    puzzleEntry.classList.toggle("visible", getClaimedPieces().includes(5));
+}
+function openPuzzle() {
+    renderPuzzle();
+    puzzleScreen.classList.add("active");
+    puzzleScreen.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+}
+function closePuzzle() {
+    puzzleScreen.classList.remove("active");
+    puzzleScreen.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+}
+puzzleEntry.addEventListener("click", openPuzzle);
+puzzleBack.addEventListener("click", closePuzzle);
+
+/* ===== DIBUJO DE PIEZAS ===== */
+function pieceSVG(day, index) {
+    // Cada pieza tiene un tono dorado sutil distinto, sin revelar la imagen final.
+    const shades = ["#D9B66F", "#E2C47F", "#CBA65D", "#E8D093", "#D4AE68", "#E1C17B", "#CDA95F", "#E6CA8A", "#D9B66F"];
+    const fill = shades[index % shades.length];
+    return `<svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M8 8 H36 C31 -2 39 -9 50 -9 C61 -9 69 -2 64 8 H92 Q98 8 98 14 V36 C108 32 115 40 115 50 C115 61 107 68 98 63 V92 Q98 98 92 98 H64 C69 108 61 115 50 115 C39 115 31 108 36 98 H8 Q2 98 2 92 V64 C-8 69 -15 61 -15 50 C-15 39 -8 32 2 36 V14 Q2 8 8 8 Z" fill="${fill}" stroke="#A77A35" stroke-width="3" transform="translate(0 0)"/>
+        <path d="M18 19 H31 M69 19 H82 M18 87 H31 M69 87 H82" stroke="#FFF0C7" stroke-width="2.5" stroke-linecap="round" opacity=".75"/>
+        <text x="50" y="61" text-anchor="middle" font-size="23" fill="#68471F">✦</text>
+    </svg>`;
+}
+
+/* ===== RENDERIZAR TABLERO Y COLECCIÓN ===== */
+function renderPuzzle() {
+    const claimed = getClaimedPieces();
+    const placements = getPlacements();
+    const slots = [...document.querySelectorAll(".puzzle-slot")];
+
+    slots.forEach(slot => {
+        slot.innerHTML = "";
+        slot.classList.remove("filled", "drag-over");
+    });
+
+    pieceTray.innerHTML = "";
+    puzzleProgress.textContent = `Piezas reclamadas: ${claimed.length} de 9`;
+
+    if (claimed.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "piece-tray-empty";
+        empty.textContent = "Todavía no has reclamado ninguna pieza.";
+        pieceTray.appendChild(empty);
+    }
+
+    const placedDays = new Set();
+    Object.entries(placements).forEach(([slotIndex, dayValue]) => {
+        const day = Number(dayValue);
+        const index = PIECE_DAYS.indexOf(day);
+        const slot = slots[Number(slotIndex)];
+        if (slot && claimed.includes(day) && index >= 0 && !placedDays.has(day)) {
+            const piece = makePieceElement(day, index, true);
+            slot.appendChild(piece);
+            slot.classList.add("filled");
+            placedDays.add(day);
+        }
+    });
+
+    claimed.forEach(day => {
+        if (placedDays.has(day)) return;
+        const index = PIECE_DAYS.indexOf(day);
+        pieceTray.appendChild(makePieceElement(day, index, false));
+    });
+
+    const completed = claimed.length === 9 && placedDays.size === 9;
+    puzzleReveal.classList.toggle("visible", completed);
+    puzzleReveal.setAttribute("aria-hidden", completed ? "false" : "true");
+}
+
+/* ===== CREAR PIEZA INTERACTIVA ===== */
+function makePieceElement(day, index, placed) {
+    const piece = document.createElement("button");
+    piece.type = "button";
+    piece.className = "puzzle-piece" + (placed ? " placed" : "");
+    piece.dataset.day = String(day);
+    piece.dataset.correctSlot = String(index);
+    piece.setAttribute("aria-label", `Pieza reclamada del día ${day}`);
+    piece.innerHTML = pieceSVG(day, index);
+    if (!placed) {
+        piece.addEventListener("click", () => {
+            document.querySelectorAll(".puzzle-piece.selected").forEach(el => el.classList.remove("selected"));
+            piece.classList.add("selected");
+            selectedPiece = day;
+        });
+        piece.addEventListener("pointerdown", onPiecePointerDown);
+    }
+    return piece;
+}
+
+/* ===== COLOCAR PIEZA EN UN ESPACIO ===== */
+function placePiece(day, slotIndex) {
+    if (!getClaimedPieces().includes(day)) return;
+    const index = PIECE_DAYS.indexOf(day);
+    if (index !== slotIndex) {
+        // No se coloca en el espacio equivocado; la pieza permanece disponible.
+        const slot = document.querySelector(`.puzzle-slot[data-slot="${slotIndex}"]`);
+        slot.classList.add("drag-over");
+        setTimeout(() => slot.classList.remove("drag-over"), 350);
+        return;
+    }
+
+    const placements = getPlacements();
+    // Si ya hay otra pieza en el espacio, se devuelve a la colección.
+    Object.keys(placements).forEach(key => {
+        if (Number(placements[key]) === day) delete placements[key];
+    });
+    const previousDay = placements[String(slotIndex)];
+    if (previousDay !== undefined && Number(previousDay) !== day) {
+        delete placements[String(slotIndex)];
+    }
+    placements[String(slotIndex)] = day;
+    savePlacements(placements);
+    selectedPiece = null;
+    renderPuzzle();
+}
+
+/* ===== EVENTOS DE LOS ESPACIOS (TOQUE / CLIC) ===== */
+document.querySelectorAll(".puzzle-slot").forEach(slot => {
+    slot.addEventListener("click", () => {
+        if (selectedPiece === null) return;
+        placePiece(selectedPiece, Number(slot.dataset.slot));
+    });
+    slot.addEventListener("dragover", event => {
+        event.preventDefault();
+        slot.classList.add("drag-over");
+    });
+    slot.addEventListener("dragleave", () => slot.classList.remove("drag-over"));
+    slot.addEventListener("drop", event => {
+        event.preventDefault();
+        slot.classList.remove("drag-over");
+        const day = Number(event.dataTransfer.getData("text/plain"));
+        if (day) placePiece(day, Number(slot.dataset.slot));
+    });
+});
+
+/* ===== ARRASTRAR CON EL DEDO O RATÓN (POINTER EVENTS) ===== */
+function onPiecePointerDown(event) {
+    const piece = event.currentTarget;
+    const day = Number(piece.dataset.day);
+    activePointerPiece = { day, element: piece };
+    pointerStart = { x: event.clientX, y: event.clientY };
+    piece.setPointerCapture(event.pointerId);
+    piece.addEventListener("pointerup", onPiecePointerUp, { once: true });
+    piece.addEventListener("pointercancel", onPiecePointerCancel, { once: true });
+}
+function onPiecePointerUp(event) {
+    if (!activePointerPiece) return;
+    const day = activePointerPiece.day;
+    const target = document.elementFromPoint(event.clientX, event.clientY);
+    const slot = target ? target.closest(".puzzle-slot") : null;
+    if (slot) {
+        placePiece(day, Number(slot.dataset.slot));
+    } else {
+        selectedPiece = day;
+        renderPuzzle();
+        const selected = document.querySelector(`.puzzle-piece[data-day="${day}"]`);
+        if (selected) selected.classList.add("selected");
+    }
+    activePointerPiece = null;
+    pointerStart = null;
+}
+function onPiecePointerCancel() {
+    activePointerPiece = null;
+    pointerStart = null;
+}
+
+/* ===== ESCAPE ===== */
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        if (finalGiftOverlay.classList.contains("active")) closeFinalGift();
+        else if (finalNoticeOverlay.classList.contains("active")) closeFinalNotice();
+        else if (noteOverlay.classList.contains("active")) closeNote();
+        else if (modal.classList.contains("active")) closeModal();
+        else if (puzzleScreen.classList.contains("active")) closePuzzle();
+    }
+});
+
+/* ===== INICIAR ===== */
+createCalendar();
+updatePuzzleEntry();
+renderPuzzle();
+</script>
+</body>
+</html>
